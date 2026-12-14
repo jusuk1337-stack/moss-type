@@ -1,0 +1,21 @@
+# 로그
+logs
+*.log
+npm-debug.log*
+
+# 의존성·빌드 산출물
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+
+# 앱인토스 번들
+*.ait
+artifact/
+
+# 편집기·OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store

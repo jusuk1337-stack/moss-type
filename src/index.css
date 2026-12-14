@@ -1,0 +1,390 @@
+/* 반려식물·이끼 성향 체크 — 토스 UI 토큰만 사용합니다. */
+
+:root {
+  --color-blue: #3182f6;
+  --color-bg: #f2f4f6;
+  --color-card: #ffffff;
+  --color-border: #e5e8eb;
+  --color-title: #191f28;
+  --color-body: #333d4b;
+  --color-sub: #8b95a1;
+  --radius-card: 18px;
+  --radius-button: 14px;
+  --side-padding: 20px;
+  --ad-height: 60px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-title);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+    "맑은 고딕", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+}
+
+#root {
+  min-height: 100%;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-bg);
+}
+
+.app__content {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 8px var(--side-padding) 28px;
+}
+
+.app__footer {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 0 var(--side-padding);
+}
+
+.app__notice {
+  margin: 0;
+  padding: 4px 0 6px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-sub);
+}
+
+/* 하단 광고 자리 — 높이 60px 를 항상 비워 두고, 그 위 내용이 가리지 않게 합니다. */
+#ad-slot {
+  width: 100%;
+  height: var(--ad-height);
+}
+
+.screen {
+  animation: screen-in 100ms ease-out;
+}
+
+.screen--result {
+  padding-bottom: 8px;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 상단 텍스트 버튼 하나만 — 헤더나 로고는 두지 않습니다. */
+.topbar {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.topbar__back {
+  min-height: 44px;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--color-sub);
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: transform 100ms ease;
+}
+
+.topbar__back:active {
+  transform: scale(0.98);
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.progress__count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress__track {
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.progress__bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-blue);
+  transition: width 120ms ease;
+}
+
+.question__prompt {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-title);
+}
+
+.question__hint {
+  margin: 0 0 20px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-sub);
+}
+
+.question__options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 15px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-card);
+  color: var(--color-title);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 100ms ease,
+    border-color 100ms ease;
+}
+
+.option:active {
+  transform: scale(0.98);
+  border-color: var(--color-blue);
+}
+
+.result__eyebrow {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-sub);
+}
+
+.result__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.result__name {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-title);
+}
+
+.result__summary {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-title);
+}
+
+.result__description {
+  margin: 0 0 20px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-body);
+}
+
+.card {
+  margin-bottom: 12px;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+
+.card__title {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-title);
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list__item {
+  position: relative;
+  padding-left: 14px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-body);
+}
+
+.list__item::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-sub);
+}
+
+.list__item--good::before {
+  background: var(--color-blue);
+}
+
+.result__tip {
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-body);
+}
+
+.result__tip-title {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-sub);
+}
+
+.result__tip p {
+  margin: 0;
+}
+
+.actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.button {
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-button);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 100ms ease,
+    background-color 100ms ease;
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button--primary {
+  background: var(--color-blue);
+  color: #ffffff;
+}
+
+.button--primary:active {
+  background: #1b6fe0;
+}
+
+.button--ghost {
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  color: var(--color-title);
+}
+
+.copy-state {
+  min-height: 18px;
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-sub);
+}
+
+.button:focus-visible,
+.option:focus-visible,
+.topbar__back:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen {
+    animation: none;
+  }
+
+  .option,
+  .button,
+  .progress__bar,
+  .topbar__back {
+    transition: none;
+  }
+}
