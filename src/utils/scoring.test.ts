@@ -99,18 +99,15 @@ describe("점수 계산", () => {
   });
 
   it("문항 순서를 바꿔 넣어도 같은 점수가 나온다", () => {
-    const forward: AnswerMap = {};
-    const backward: AnswerMap = {};
+    // 같은 답을 그대로 두고, 점수를 매기는 문항 배열의 순서만 뒤집어도 결과가 같아야 합니다.
+    const answers: AnswerMap = {};
     questions.forEach((question, index) => {
-      const option = question.options[index % question.options.length];
-      forward[question.id] = option.id;
-    });
-    [...questions].reverse().forEach((question, index) => {
-      const option = question.options[index % question.options.length];
-      backward[question.id] = option.id;
+      answers[question.id] = question.options[index % question.options.length].id;
     });
 
-    expect(scoreAnswers(questions, backward)).toEqual(scoreAnswers(questions, forward));
+    expect(scoreAnswers([...questions].reverse(), answers)).toEqual(
+      scoreAnswers(questions, answers),
+    );
   });
 
   it("8문항 모든 선택지 조합이 4개 유형 중 하나로 떨어진다", () => {
