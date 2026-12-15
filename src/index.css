@@ -106,35 +106,12 @@ button {
   }
 }
 
-/* 상단 텍스트 버튼 하나만 — 헤더나 로고는 두지 않습니다. */
-.topbar {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-.topbar__back {
-  min-height: 44px;
-  margin: 0;
-  padding: 0 2px;
-  border: 0;
-  background: none;
-  color: var(--color-sub);
-  font-size: 15px;
-  font-weight: 400;
-  cursor: pointer;
-  transition: transform 100ms ease;
-}
-
-.topbar__back:active {
-  transform: scale(0.98);
-}
-
+/* 상단 헤더·뒤로가기 버튼 없음 — 앱인토스 기본 내비게이션 바만 씁니다. */
 .progress {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 0 0 22px;
+  margin: 4px 0 22px;
 }
 
 .progress__count {
@@ -203,6 +180,22 @@ button {
 .option:active {
   transform: scale(0.98);
   border-color: var(--color-blue);
+}
+
+/* 문항 사이 이동은 버튼이 아니라 선택지 아래 작은 텍스트 링크로만 둡니다. */
+.question__back {
+  display: block;
+  min-height: 44px;
+  margin: 14px auto 0;
+  padding: 10px 6px;
+  border: 0;
+  background: none;
+  color: var(--color-sub);
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 .result__eyebrow {
@@ -371,7 +364,7 @@ button {
 
 .button:focus-visible,
 .option:focus-visible,
-.topbar__back:focus-visible {
+.question__back:focus-visible {
   outline: 2px solid var(--color-blue);
   outline-offset: 2px;
 }
@@ -383,8 +376,7 @@ button {
 
   .option,
   .button,
-  .progress__bar,
-  .topbar__back {
+  .progress__bar {
     transition: none;
   }
 }

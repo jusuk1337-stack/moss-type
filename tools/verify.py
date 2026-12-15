@@ -245,6 +245,12 @@ def main() -> int:
 
     check('id="ad-slot"' in src_text, '하단 광고 자리 <div id="ad-slot" /> 있음')
     check("이 결과는 재미로 보는 참고용입니다" in src_text, "맨 아래 참고용 한 줄 있음")
+    check('className="topbar"' not in src_text, "앱 자체 상단 헤더 바 0건(토스 내비게이션 바와 중복 없음)")
+    check("이전" not in src_text and ">뒤로" not in src_text,
+          "'이전'·'뒤로' 라벨의 자체 뒤로가기 버튼 0건")
+    check("앱인토스 기본 네비게이션" in (SRC / "index.css").read_text(encoding="utf-8")
+          or "내비게이션 바만" in css, "상단 헤더를 두지 않는 이유를 소스에 남김")
+    check("앞 문항 다시 고르기" in src_text, "앞 문항 이동은 선택지 아래 텍스트 링크 하나로만")
     check("다시 하기" in src_text, "'다시 하기' 버튼 있음")
     check("결과 복사하기" in src_text, "'결과 복사하기' 버튼 있음")
     check("navigator.clipboard" in src_text, "복사는 navigator.clipboard 실제 동작")

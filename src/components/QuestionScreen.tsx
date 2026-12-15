@@ -21,14 +21,6 @@ export function QuestionScreen({
 
   return (
     <section className="screen" aria-label={`${step}번째 문항`}>
-      <div className="topbar">
-        {onBack ? (
-          <button type="button" className="topbar__back" onClick={onBack}>
-            이전
-          </button>
-        ) : null}
-      </div>
-
       <div
         className="progress"
         role="progressbar"
@@ -60,6 +52,13 @@ export function QuestionScreen({
           </button>
         ))}
       </div>
+
+      {/* 상단 헤더·뒤로가기 버튼 대신, 선택지 아래 보조 텍스트 링크 하나만 둡니다. */}
+      {onBack ? (
+        <button type="button" className="question__back" onClick={onBack}>
+          앞 문항 다시 고르기
+        </button>
+      ) : null}
     </section>
   );
 }
